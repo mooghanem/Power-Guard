@@ -1,109 +1,132 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Power Guard | حارس الكهرباء</title>
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Cairo:wght@400;700;900&family=Inter:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
-<link rel="stylesheet" href="css/style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>حارس الكهرباء | Power Guard — Cairo Grid</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
-<svg class="noise" aria-hidden="true"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="3" stitchTiles="stitch"/></filter><rect width="100%" height="100%" filter="url(#n)"/></svg>
-
-<header class="top">
-  <a class="logo" href="#home" data-t="brand"></a>
-  <nav class="pill">
-    <a href="#home" data-t="nav_home"></a><a href="#grid" data-t="nav_grid"></a><a href="#dash" data-t="nav_dash"></a><a href="#report" data-t="nav_report"></a><a href="#how" data-t="nav_how"></a>
-  </nav>
-  <div class="actions">
-    <button id="lang" class="chip"></button>
-    <a class="chip" href="#dash"><span data-t="alerts"></span><b id="count">0</b></a>
-  </div>
-</header>
-
-<main>
-<section id="home" class="hero">
-  <img class="float f1" src="assets/bulb.svg" alt="" data-speed="0.05">
-  <img class="float f2" src="assets/meter.svg" alt="" data-speed="0.09">
-  <img class="float f3" src="assets/tower.svg" alt="" data-speed="0.07">
-  <h1 id="title"></h1>
-  <div class="hero-foot"><p data-t="hero_l"></p><p class="label"><span data-t="origin"></span><br><span data-t="hero_r"></span></p></div>
-</section>
-
-<section id="grid" class="block olive">
-  <div class="head reveal"><h2 data-t="grid_title"></h2><a class="round" href="#dash" data-t="inspect"></a></div>
-  <div id="cards" class="cards"></div>
-</section>
-
-<section id="dash" class="block cream">
-  <div class="head reveal"><h2 data-t="dash_title"></h2></div>
-  <div class="toolbar reveal">
-    <label id="roleBox"><span data-t="role"></span>
-      <select id="role"><option value="admin" data-t="admin"></option><option value="inspector" data-t="inspector"></option><option value="resident" data-t="resident"></option></select></label>
-    <form id="auth" hidden>
-      <input id="email" type="email" autocomplete="email" required data-ph="email">
-      <input id="pass" type="password" autocomplete="current-password" required minlength="6" data-ph="password">
-      <button class="btn" data-t="login"></button><button class="btn ghost" type="button" id="signup" data-t="signup"></button>
-    </form>
-    <button id="logout" class="btn ghost" data-t="logout" hidden></button>
-  </div>
-
-  <div id="staff">
-    <div class="panel reveal" id="impact"></div>
-    <div class="stats reveal" id="stats"></div>
-    <div class="two">
-      <figure class="panel reveal"><div id="chart"></div>
-        <figcaption><i class="k1"></i><span data-t="supplied"></span> <i class="k2"></i><span data-t="recorded"></span></figcaption></figure>
-      <div class="panel reveal"><h3 data-t="map"></h3><div id="map"></div></div>
+  <header class="tech-nav">
+    <a href="#top" class="nav-brand">
+      <span class="logo-box">PG</span>
+      <span id="ui-brand">حارس الكهرباء</span>
+    </a>
+    <nav class="nav-links">
+      <a href="#grid" id="nav-grid">01. الشبكة</a>
+      <a href="#analytics" id="nav-analytics">02. التحليل</a>
+      <a href="#report" id="nav-report">03. بلّغ</a>
+      <a href="#method" id="nav-method">04. الآلية</a>
+    </nav>
+    <div class="nav-actions">
+      <span class="status-badge"><span class="status-dot"></span><span id="role-label">مواطن (مفتوح)</span></span>
+      <button class="btn btn-ghost" id="lang-toggle">EN</button>
+      <button class="btn btn-solid" id="auth-btn">دخول / كود الصلاحية</button>
     </div>
-    <div class="panel reveal"><h3 data-t="suspects"></h3><div id="suspects"></div><p class="warn" data-t="caution"></p></div>
-    <div class="panel reveal" id="adminBox">
-      <h3 data-t="csv"></h3>
-      <input type="file" id="csv" accept=".csv,.txt">
-      <p id="uploadMsg" class="warn" role="alert"></p>
-      <button class="btn ghost" id="sample" data-t="sample"></button>
-      <button class="btn" id="seed" data-t="seed" hidden></button>
+  </header>
+
+  <main id="top">
+    <section class="section hero">
+      <div>
+        <span class="status-badge"><span class="status-dot mint"></span><span id="hero-badge">القاهرة الكبرى — مصر · بيانات محاكاة للعرض</span></span>
+        <h1 id="hero-title">حارس الكهرباء</h1>
+        <p class="hero-sub" id="hero-sub">الكهرباء الخارجة من المحول يجب أن تظهر في العدادات. وعندما لا تظهر نحدد أين نفحص أولاً.</p>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <a href="#grid" class="btn btn-solid" id="btn-scan">افحص الشبكة الآن</a>
+          <button class="btn btn-ghost" onclick="window.print()" id="btn-print">طباعة التقرير</button>
+        </div>
+      </div>
+      <div class="topology-wrap">
+        <div class="topology">
+          <div class="topology-orbit">
+            <div class="node-orbit n1"></div>
+            <div class="node-orbit n2"></div>
+            <div class="node-orbit n3"></div>
+          </div>
+          <div class="node-center"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="grid">
+      <span class="section-label" id="sec-grid">01 // شبكة محولات القاهرة والجيزة</span>
+      <div class="tx-grid" id="tx-grid"></div>
+    </section>
+
+    <section class="section" id="analytics">
+      <span class="section-label" id="sec-analytics">02 // لوحة التحليل وأولوية الفحص</span>
+      <div class="kpi-grid">
+        <div class="kpi-cell"><div class="kpi-val" id="kpi-kwh">0</div><div class="kpi-lbl" id="lbl-kwh">ك.و.س غير مفسرة / شهر</div></div>
+        <div class="kpi-cell"><div class="kpi-val" id="kpi-egp">0</div><div class="kpi-lbl" id="lbl-egp">جنيه تقديري / شهر</div></div>
+        <div class="kpi-cell"><div class="kpi-val" id="kpi-co2">0</div><div class="kpi-lbl" id="lbl-co2">طن CO2 مرتبط / شهر</div></div>
+        <div class="kpi-cell"><div class="kpi-val" id="kpi-flag">0</div><div class="kpi-lbl" id="lbl-flag">محولات تحتاج فحصًا</div></div>
+      </div>
+      <div id="map"></div>
+      <p style="font-family:var(--font-mono); font-size:11px; margin-top:12px;" id="disclaimer-text"></p>
+    </section>
+
+    <section class="section" id="report">
+      <span class="section-label" id="sec-report">03 // إرسال بلاغ أو متابعة الزيارات</span>
+      <div class="tech-form-box">
+        <span class="corner c-tl"></span><span class="corner c-tr"></span>
+        <span class="corner c-bl"></span><span class="corner c-br"></span>
+        <form id="report-form">
+          <div class="field">
+            <label>Transformer / المحول</label>
+            <select id="rep-tx"></select>
+          </div>
+          <div class="field">
+            <label>Notes / ماذا لاحظت؟</label>
+            <textarea id="rep-notes" rows="3" required placeholder="وصف مختصر للحالة..."></textarea>
+          </div>
+          <div class="field">
+            <label>Contact / هاتف أو بريد (اختياري)</label>
+            <input id="rep-contact" type="text" placeholder="010xxxxxxxx / email" />
+          </div>
+          <button type="submit" class="btn btn-solid" id="btn-submit-rep">إرسال البلاغ</button>
+          <span id="rep-msg" style="font-family:var(--font-mono); font-size:11px; margin-inline-start:12px;"></span>
+        </form>
+      </div>
+    </section>
+
+    <section class="section" id="method">
+      <span class="section-label" id="sec-method">04 // الآلية والحدود العلمية</span>
+      <div class="bento-2x2">
+        <div class="bento-cell"><div class="bento-head">01. DAILY BALANCE</div><p>مقارنة يومية بين الطاقة الخارجة من المحول ومجموع قراءات العدادات الذكية المنزلية.</p></div>
+        <div class="bento-cell"><div class="bento-head mint">02. BASELINE LEARNING</div><p>تعلم الفقد المعتاد من أول 30 يومًا لكل محول لتقليل الإنذارات الكاذبة.</p></div>
+        <div class="bento-cell"><div class="bento-head coral">03. ANOMALY PRIORITY</div><p>ترتيب المحولات التي ارتفع فاقدها خلال آخر 14 يومًا حسب حجم الكيلووات غير المفسر.</p></div>
+        <div class="bento-cell"><div class="bento-head gold">04. HONEST LIMITS</div><p>هذا نموذج أولي ببيانات محاكاة؛ السفر أو العدادات التالفة قد تشبه الفقد غير القانوني ويلزم الفحص الميداني.</p></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Secret Code / Role Modal -->
+  <div class="modal-backdrop" id="auth-modal">
+    <div class="tech-form-box modal-card">
+      <span class="corner c-tl"></span><span class="corner c-tr"></span>
+      <span class="corner c-bl"></span><span class="corner c-br"></span>
+      <span class="section-label">ROLE ACCESS / كود الصلاحية</span>
+      <div class="field">
+        <label>Secret Code (leave blank for Resident)</label>
+        <input type="password" id="access-code-input" placeholder="PG-INSP-2026 / PG-ENG-2026" />
+      </div>
+      <div style="display:flex; gap:8px;">
+        <button class="btn btn-solid" id="auth-apply">Activate Role</button>
+        <button class="btn btn-ghost" id="auth-close">Close</button>
+      </div>
+      <p id="auth-status" style="font-family:var(--font-mono); font-size:11px; margin-top:10px;"></p>
     </div>
-    <div class="panel reveal"><h3 data-t="inbox"></h3><ul id="inbox"></ul></div>
   </div>
-  <div id="resident" class="panel" hidden><h3 data-t="my_use"></h3><div id="myChart"></div></div>
-</section>
 
-<section id="report" class="block sage">
-  <div class="head reveal"><h2 data-t="report_title"></h2></div>
-  <form id="reportForm" class="panel reveal">
-    <label><span data-t="nav_grid"></span><select id="rWhere"></select></label>
-    <label><span data-t="r_text"></span><textarea id="rText" required maxlength="500" rows="4"></textarea></label>
-    <label><span data-t="r_contact"></span><input id="rContact" maxlength="100"></label>
-    <button class="btn" data-t="send"></button>
-  </form>
-</section>
-
-<section id="how" class="block olive">
-  <div class="head reveal"><h2 data-t="how_title"></h2></div>
-  <ol class="steps"><li class="reveal" data-t="how1"></li><li class="reveal" data-t="how2"></li><li class="reveal" data-t="how3"></li><li class="reveal" data-t="how4"></li></ol>
-  <p class="warn reveal" data-t="limits"></p>
-</section>
-</main>
-
-<footer>
-  <form id="news" class="f-news"><label class="big" for="sub" data-t="news"></label>
-    <div><input id="sub" type="email" required data-ph="email"><button class="btn light" data-t="join"></button></div></form>
-  <div class="f-links"><b data-t="explore"></b><a href="#grid" data-t="nav_grid"></a><a href="#dash" data-t="nav_dash"></a><a href="#report" data-t="nav_report"></a></div>
-  <div class="f-links"><b data-t="project"></b><a href="#how" data-t="nav_how"></a><a href="README.md">README</a><a href="LICENSE">MIT License</a></div>
-  <p class="legal">© 2026 Power Guard · <span data-t="legal"></span></p>
-</footer>
-
-<div id="toast" role="status" aria-live="polite"></div>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="js/config.js"></script>
-<script src="js/i18n.js"></script>
-<script src="js/detector.js"></script>
-<script src="js/sim.js"></script>
-<script src="js/import.js"></script>
-<script src="js/app.js"></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/sim.js"></script>
+  <script src="js/detector.js"></script>
+  <script src="js/app.js"></script>
 </body>
 </html>
