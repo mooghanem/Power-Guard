@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Power Guard | حارس الكهرباء</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Cairo:wght@400;700;900&family=Inter:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<svg class="noise" aria-hidden="true"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="3" stitchTiles="stitch"/></filter><rect width="100%" height="100%" filter="url(#n)"/></svg>
+
+<header class="top">
+  <a class="logo" href="#home" data-t="brand"></a>
+  <nav class="pill">
+    <a href="#home" data-t="nav_home"></a><a href="#grid" data-t="nav_grid"></a><a href="#dash" data-t="nav_dash"></a><a href="#report" data-t="nav_report"></a><a href="#how" data-t="nav_how"></a>
+  </nav>
+  <div class="actions">
+    <button id="lang" class="chip"></button>
+    <a class="chip" href="#dash"><span data-t="alerts"></span><b id="count">0</b></a>
+  </div>
+</header>
+
+<main>
+<section id="home" class="hero">
+  <img class="float f1" src="assets/bulb.svg" alt="" data-speed="0.05">
+  <img class="float f2" src="assets/meter.svg" alt="" data-speed="0.09">
+  <img class="float f3" src="assets/tower.svg" alt="" data-speed="0.07">
+  <h1 id="title"></h1>
+  <div class="hero-foot"><p data-t="hero_l"></p><p class="label"><span data-t="origin"></span><br><span data-t="hero_r"></span></p></div>
+</section>
+
+<section id="grid" class="block olive">
+  <div class="head reveal"><h2 data-t="grid_title"></h2><a class="round" href="#dash" data-t="inspect"></a></div>
+  <div id="cards" class="cards"></div>
+</section>
+
+<section id="dash" class="block cream">
+  <div class="head reveal"><h2 data-t="dash_title"></h2></div>
+  <div class="toolbar reveal">
+    <label id="roleBox"><span data-t="role"></span>
+      <select id="role"><option value="admin" data-t="admin"></option><option value="inspector" data-t="inspector"></option><option value="resident" data-t="resident"></option></select></label>
+    <form id="auth" hidden>
+      <input id="email" type="email" autocomplete="email" required data-ph="email">
+      <input id="pass" type="password" autocomplete="current-password" required minlength="6" data-ph="password">
+      <button class="btn" data-t="login"></button><button class="btn ghost" type="button" id="signup" data-t="signup"></button>
+    </form>
+    <button id="logout" class="btn ghost" data-t="logout" hidden></button>
+  </div>
+
+  <div id="staff">
+    <div class="panel reveal" id="impact"></div>
+    <div class="stats reveal" id="stats"></div>
+    <div class="two">
+      <figure class="panel reveal"><div id="chart"></div>
+        <figcaption><i class="k1"></i><span data-t="supplied"></span> <i class="k2"></i><span data-t="recorded"></span></figcaption></figure>
+      <div class="panel reveal"><h3 data-t="map"></h3><div id="map"></div></div>
+    </div>
+    <div class="panel reveal"><h3 data-t="suspects"></h3><div id="suspects"></div><p class="warn" data-t="caution"></p></div>
+    <div class="panel reveal" id="adminBox">
+      <h3 data-t="csv"></h3>
+      <input type="file" id="csv" accept=".csv,.txt">
+      <p id="uploadMsg" class="warn" role="alert"></p>
+      <button class="btn ghost" id="sample" data-t="sample"></button>
+      <button class="btn" id="seed" data-t="seed" hidden></button>
+    </div>
+    <div class="panel reveal"><h3 data-t="inbox"></h3><ul id="inbox"></ul></div>
+  </div>
+  <div id="resident" class="panel" hidden><h3 data-t="my_use"></h3><div id="myChart"></div></div>
+</section>
+
+<section id="report" class="block sage">
+  <div class="head reveal"><h2 data-t="report_title"></h2></div>
+  <form id="reportForm" class="panel reveal">
+    <label><span data-t="nav_grid"></span><select id="rWhere"></select></label>
+    <label><span data-t="r_text"></span><textarea id="rText" required maxlength="500" rows="4"></textarea></label>
+    <label><span data-t="r_contact"></span><input id="rContact" maxlength="100"></label>
+    <button class="btn" data-t="send"></button>
+  </form>
+</section>
+
+<section id="how" class="block olive">
+  <div class="head reveal"><h2 data-t="how_title"></h2></div>
+  <ol class="steps"><li class="reveal" data-t="how1"></li><li class="reveal" data-t="how2"></li><li class="reveal" data-t="how3"></li><li class="reveal" data-t="how4"></li></ol>
+  <p class="warn reveal" data-t="limits"></p>
+</section>
+</main>
+
+<footer>
+  <form id="news" class="f-news"><label class="big" for="sub" data-t="news"></label>
+    <div><input id="sub" type="email" required data-ph="email"><button class="btn light" data-t="join"></button></div></form>
+  <div class="f-links"><b data-t="explore"></b><a href="#grid" data-t="nav_grid"></a><a href="#dash" data-t="nav_dash"></a><a href="#report" data-t="nav_report"></a></div>
+  <div class="f-links"><b data-t="project"></b><a href="#how" data-t="nav_how"></a><a href="README.md">README</a><a href="LICENSE">MIT License</a></div>
+  <p class="legal">© 2026 Power Guard · <span data-t="legal"></span></p>
+</footer>
+
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/config.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/detector.js"></script>
+<script src="js/sim.js"></script>
+<script src="js/import.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
