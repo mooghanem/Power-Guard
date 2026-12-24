@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" />
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
@@ -23,21 +23,22 @@
       <a href="#method" id="nav-method">04. الآلية</a>
     </nav>
     <div class="nav-actions">
-      <span class="status-badge"><span class="status-dot"></span><span id="role-label">مواطن (مفتوح)</span></span>
-      <button class="btn btn-ghost" id="lang-toggle">EN</button>
-      <button class="btn btn-solid" id="auth-btn">دخول / كود الصلاحية</button>
+      <span class="status-badge"><span class="status-dot" id="role-dot"></span><span id="role-label">مواطن (مفتوح)</span></span>
+      <button class="btn btn-ghost" id="lang-toggle" type="button">EN</button>
+      <button class="btn btn-solid" id="auth-btn" type="button">دخول / كود الصلاحية</button>
     </div>
   </header>
 
   <main id="top">
+    <!-- Hero -->
     <section class="section hero">
       <div>
         <span class="status-badge"><span class="status-dot mint"></span><span id="hero-badge">القاهرة الكبرى — مصر · بيانات محاكاة للعرض</span></span>
         <h1 id="hero-title">حارس الكهرباء</h1>
         <p class="hero-sub" id="hero-sub">الكهرباء الخارجة من المحول يجب أن تظهر في العدادات. وعندما لا تظهر نحدد أين نفحص أولاً.</p>
         <div style="display:flex; gap:10px; flex-wrap:wrap;">
-          <a href="#grid" class="btn btn-solid" id="btn-scan">افحص الشبكة الآن</a>
-          <button class="btn btn-ghost" onclick="window.print()" id="btn-print">طباعة التقرير</button>
+          <a href="#analytics" class="btn btn-solid" id="btn-scan">عرض الخريطة والتحليل</a>
+          <button class="btn btn-ghost" onclick="window.print()" id="btn-print" type="button">طباعة التقرير</button>
         </div>
       </div>
       <div class="topology-wrap">
@@ -52,23 +53,54 @@
       </div>
     </section>
 
+    <!-- Staff Panel (visible only to Inspector / Engineer) -->
+    <section class="section" id="staff-panel" style="display:none;">
+      <span class="section-label" id="staff-panel-title">لوحة الموظفين // صلاحية نشطة</span>
+      <div class="bento-2x2">
+        <div class="bento-cell">
+          <div class="bento-head coral">البلاغات الميدانية المسجلة</div>
+          <div id="staff-reports-list" class="mono-list"></div>
+        </div>
+        <div class="bento-cell">
+          <div class="bento-head mint">أدوات المهندس والمفتش</div>
+          <p style="font-size:13px; margin-bottom:12px;">يمكنك الآن استعراض العدادات المشبوهة، وتغيير حالة البلاغات إلى قيد الفحص أو مغلق.</p>
+          <button class="btn btn-ghost" id="btn-logout" type="button">تسجيل الخروج (العودة لمواطن)</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Grid Section -->
     <section class="section" id="grid">
-      <span class="section-label" id="sec-grid">01 // شبكة محولات القاهرة والجيزة</span>
+      <span class="section-label" id="sec-grid">01 // شبكة محولات القاهرة والجيزة (12 محطة)</span>
       <div class="tx-grid" id="tx-grid"></div>
     </section>
 
+    <!-- Analytics + Map + Priority -->
     <section class="section" id="analytics">
-      <span class="section-label" id="sec-analytics">02 // لوحة التحليل وأولوية الفحص</span>
+      <span class="section-label" id="sec-analytics">02 // لوحة التحليل وخريطة المحولات</span>
       <div class="kpi-grid">
         <div class="kpi-cell"><div class="kpi-val" id="kpi-kwh">0</div><div class="kpi-lbl" id="lbl-kwh">ك.و.س غير مفسرة / شهر</div></div>
         <div class="kpi-cell"><div class="kpi-val" id="kpi-egp">0</div><div class="kpi-lbl" id="lbl-egp">جنيه تقديري / شهر</div></div>
         <div class="kpi-cell"><div class="kpi-val" id="kpi-co2">0</div><div class="kpi-lbl" id="lbl-co2">طن CO2 مرتبط / شهر</div></div>
         <div class="kpi-cell"><div class="kpi-val" id="kpi-flag">0</div><div class="kpi-lbl" id="lbl-flag">محولات تحتاج فحصًا</div></div>
       </div>
-      <div id="map"></div>
+
+      <div class="analytics-split">
+        <div class="map-box">
+          <div id="map"></div>
+        </div>
+        <div class="priority-box">
+          <div class="bento-head coral" id="priority-head">ترتيب أولوية الفحص</div>
+          <div id="priority-list" class="mono-list"></div>
+          <div class="bento-head gold" style="margin-top:20px;" id="meters-head">عدادات لافتة للفحص</div>
+          <div id="meters-list" class="mono-list"></div>
+        </div>
+      </div>
+
       <p style="font-family:var(--font-mono); font-size:11px; margin-top:12px;" id="disclaimer-text"></p>
     </section>
 
+    <!-- Report Form -->
     <section class="section" id="report">
       <span class="section-label" id="sec-report">03 // إرسال بلاغ أو متابعة الزيارات</span>
       <div class="tech-form-box">
@@ -88,11 +120,12 @@
             <input id="rep-contact" type="text" placeholder="010xxxxxxxx / email" />
           </div>
           <button type="submit" class="btn btn-solid" id="btn-submit-rep">إرسال البلاغ</button>
-          <span id="rep-msg" style="font-family:var(--font-mono); font-size:11px; margin-inline-start:12px;"></span>
+          <span id="rep-msg" style="font-family:var(--font-mono); font-size:11px; margin-inline-start:12px; color:var(--forest);"></span>
         </form>
       </div>
     </section>
 
+    <!-- Method -->
     <section class="section" id="method">
       <span class="section-label" id="sec-method">04 // الآلية والحدود العلمية</span>
       <div class="bento-2x2">
@@ -104,25 +137,34 @@
     </section>
   </main>
 
-  <!-- Secret Code / Role Modal -->
+  <!-- Working Login & Secret Code Modal -->
   <div class="modal-backdrop" id="auth-modal">
     <div class="tech-form-box modal-card">
       <span class="corner c-tl"></span><span class="corner c-tr"></span>
       <span class="corner c-bl"></span><span class="corner c-br"></span>
-      <span class="section-label">ROLE ACCESS / كود الصلاحية</span>
-      <div class="field">
-        <label>Secret Code (leave blank for Resident)</label>
-        <input type="password" id="access-code-input" placeholder="PG-INSP-2026 / PG-ENG-2026" />
-      </div>
-      <div style="display:flex; gap:8px;">
-        <button class="btn btn-solid" id="auth-apply">Activate Role</button>
-        <button class="btn btn-ghost" id="auth-close">Close</button>
-      </div>
-      <p id="auth-status" style="font-family:var(--font-mono); font-size:11px; margin-top:10px;"></p>
+      <span class="section-label">LOGIN & ROLE ACCESS / دخول وصلاحيات</span>
+      <form id="auth-form">
+        <div class="field">
+          <label>Name or Email (optional for Resident)</label>
+          <input type="text" id="auth-email" placeholder="example@cairo.gov.eg" />
+        </div>
+        <div class="field">
+          <label>Secret Role Code (Inspector / Engineer)</label>
+          <input type="password" id="access-code-input" placeholder="PG-INSP-2026 or PG-ENG-2026" />
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-solid" id="auth-apply" type="submit">دخول / تفعيل الصلاحية</button>
+          <button class="btn btn-ghost" id="auth-close" type="button">إغلاق</button>
+        </div>
+        <p id="auth-status" style="font-family:var(--font-mono); font-size:11px; margin-top:10px;"></p>
+        <p style="font-family:var(--font-mono); font-size:10px; opacity:0.75; margin-top:8px;">
+          أكواد العرض: مفتش <b>PG-INSP-2026</b> · مهندس <b>PG-ENG-2026</b> · مواطن: اترك الكود فارغًا
+        </p>
+      </form>
     </div>
   </div>
 
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
   <script src="js/config.js"></script>
   <script src="js/i18n.js"></script>
   <script src="js/sim.js"></script>
